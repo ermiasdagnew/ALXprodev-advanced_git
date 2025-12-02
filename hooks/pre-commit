@@ -1,0 +1,8 @@
+#!/bin/sh
+missing_readme=false
+for dir in */ ; do
+  if [ "$dir" = ".git/" ]; then continue; fi
+  if [ ! -f "$dir/README.md" ]; then missing_readme=true; echo "Missing README.md in $dir"; fi
+done
+if [ "$missing_readme" = true ]; then echo "Commit aborted"; exit 1; fi
+exit 0

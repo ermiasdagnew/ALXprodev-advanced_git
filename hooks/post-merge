@@ -1,0 +1,5 @@
+#!/bin/sh
+current_branch=$(git rev-parse --abbrev-ref HEAD)
+if [ "$current_branch" = "main" ] || [ "$current_branch" = "master" ]; then
+  echo "Merge completed on main branch at $(date)" >> .git/merge.log
+fi
